@@ -1,0 +1,23 @@
+# DEVELOPMENT-ONLY identities. This is NOT authentication (PRD §13).
+# Never deploy with this file. Ids must not start with "system".
+[[reviewers]]
+id = "dev.reviewer"
+display_name = "Dev Reviewer"
+role = "ap_reviewer"
+active = true
+
+[[reviewers]]
+id = "dev.supervisor"
+display_name = "Dev Supervisor"
+role = "ap_supervisor"
+active = true
+
+[[reviewers]]
+id = "dev.inactive"
+display_name = "Former Reviewer"
+role = "ap_reviewer"
+active = false
+
+[[operators]]
+id = "dev.operator"
+display_name = "Dev Operator"

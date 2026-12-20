@@ -1,0 +1,16 @@
+{
+  "po_id": "PO-504",
+  "supplier_id": "SUP-003",
+  "currency": "INR",
+  "status": "CLOSED",
+  "version": 2,
+  "line_items": [
+    {
+      "line_id": "PO-L1",
+      "item_id": "ITEM-500",
+      "description": "Control panels",
+      "quantity_ordered": "5",
+      "unit_price": "2000.00"
+    }
+  ]
+}

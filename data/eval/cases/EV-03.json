@@ -1,0 +1,62 @@
+{
+  "case_id": "EV-03",
+  "title": "Quantity over-billed (PRD Appendix A), approved",
+  "tags": [
+    "reconciliation",
+    "routing",
+    "approval",
+    "execution",
+    "llm"
+  ],
+  "invoice": "data/invoices/invoice_1024.json",
+  "intake_id": "ev-03",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "APPROVE",
+      "reason": "Checked with the requester and the warehouse; difference explained."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_OVER",
+        "difference": "10",
+        "amount_impact": "5000.00",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "ACCEPTED",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review",
+      "execute_approved_action"
+    ],
+    "route_excludes": [
+      "handle_failure"
+    ],
+    "ledger_rows": 1,
+    "ap_calls": 1,
+    "investigation_status": "COMPLETED"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "EV-11",
+  "title": "Malformed quantity",
+  "tags": [
+    "reconciliation",
+    "routing"
+  ],
+  "invoice": "data/invoices/invoice_1030.json",
+  "intake_id": "ev-11",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "INVALID_INPUT",
+    "discrepancies": [],
+    "final_status": "INVALID",
+    "route_includes": [
+      "handle_failure"
+    ],
+    "route_excludes": [
+      "route_for_review",
+      "human_review",
+      "fetch_purchase_order"
+    ],
+    "ledger_rows": 0
+  }
+}

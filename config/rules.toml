@@ -1,0 +1,76 @@
+# Business rules for invoice-to-PO reconciliation (MVP).
+# Example policies for a learning project, not universal accounting rules (PRD §8).
+rules_version = "2026-12-19.1"
+
+[money]
+rounding = "ROUND_HALF_UP"
+max_quantity_decimal_places = 3
+max_unit_price_decimal_places = 4
+
+[currencies.INR]
+precision = 2
+amount_tolerance = "0.00"
+
+[currencies.USD]
+precision = 2
+amount_tolerance = "0.00"
+
+[currencies.EUR]
+precision = 2
+amount_tolerance = "0.00"
+
+[matching]
+strategy = "item_id"              # only "item_id" is supported in the MVP (D-01)
+allowed_po_statuses = ["OPEN"]    # R-11
+compare_descriptions = true       # differences are recorded as NOTE, never as discrepancies (R-13)
+
+[classification]
+# Codes that block approval -> status BLOCKED (reviewer may reject, request information or correct).
+blocking_codes = [
+  "SUPPLIER_MISMATCH", "CURRENCY_MISMATCH", "PO_NOT_OPEN", "PO_INVALID",
+  "DUPLICATE_INVOICE", "UNMATCHED_LINE", "AMBIGUOUS_LINE",
+]
+# Codes meaning data is missing -> status INCOMPLETE_DATA.
+incomplete_codes = ["MISSING_ITEM_ID", "MISSING_FIELD"]
+# Every other code -> DISCREPANCY (approvable by an authorised reviewer).
+
+[severity]
+SUPPLIER_MISMATCH = "CRITICAL"
+CURRENCY_MISMATCH = "CRITICAL"
+PO_NOT_OPEN = "HIGH"
+DUPLICATE_INVOICE = "HIGH"
+UNMATCHED_LINE = "HIGH"
+AMBIGUOUS_LINE = "HIGH"
+MISSING_ITEM_ID = "MEDIUM"
+MISSING_FIELD = "MEDIUM"
+QUANTITY_OVER = "HIGH"
+QUANTITY_UNDER = "MEDIUM"
+PRICE_HIGHER = "HIGH"
+PRICE_LOWER = "MEDIUM"
+LINE_TOTAL_MISMATCH = "HIGH"
+SUBTOTAL_MISMATCH = "HIGH"
+TAX_MISMATCH = "MEDIUM"
+TAX_UNVERIFIABLE = "MEDIUM"
+TOTAL_MISMATCH = "HIGH"
+PO_NOT_FOUND = "HIGH"
+PO_INVALID = "HIGH"
+
+[review]
+approvable_statuses = ["DISCREPANCY"]   # D-06
+max_review_cycles = 5
+sla_hours = 72                          # escalate (never decide) after this (D-18)
+reason_min_length = 10
+correctable_fields = ["supplier_id", "po_id", "line_items[*].item_id"]
+
+[review.permissions]
+ap_reviewer = ["APPROVE", "REJECT", "REQUEST_INFORMATION"]
+ap_supervisor = ["APPROVE", "REJECT", "REQUEST_INFORMATION", "CORRECT_DATA"]
+
+[execution]
+max_action_attempts = 3
+ap_call_timeout_seconds = 2.0
+
+[investigation]
+statuses = ["DISCREPANCY", "BLOCKED"]   # other statuses -> SKIPPED
+max_description_chars = 200
+prompt_version = "investigation.v1"

@@ -1,0 +1,58 @@
+{
+  "case_id": "EV-31",
+  "title": "Stalled workflow recovered after a restart",
+  "tags": [
+    "fault",
+    "recovery"
+  ],
+  "invoice": "data/invoices/invoice_1024.json",
+  "intake_id": "ev-31",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 10
+  },
+  "steps": [
+    {
+      "op": "start",
+      "expect_error": "WorkflowStalledError"
+    },
+    {
+      "op": "expect_status",
+      "status": "STALLED"
+    },
+    {
+      "op": "restart"
+    },
+    {
+      "op": "set_po_repo_failures",
+      "count": 0
+    },
+    {
+      "op": "recover",
+      "operator": "dev.operator"
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_OVER",
+        "difference": "10",
+        "amount_impact": "5000.00",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "AWAITING_REVIEW",
+    "node_runs": {
+      "intake_invoice": 1,
+      "validate_invoice": 1
+    },
+    "ledger_rows": 0
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "po_id": "PO-506",
+  "currency": "INR",
+  "status": "OPEN",
+  "version": 1,
+  "line_items": [
+    {
+      "line_id": "PO-L1",
+      "item_id": "ITEM-600",
+      "description": "Cable trays",
+      "quantity_ordered": "20",
+      "unit_price": "150.00"
+    }
+  ]
+}

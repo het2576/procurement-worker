@@ -1,0 +1,38 @@
+{
+  "case_id": "EV-01",
+  "title": "Exact match with tax",
+  "tags": [
+    "reconciliation",
+    "routing"
+  ],
+  "invoice": "data/invoices/invoice_1001.json",
+  "intake_id": "ev-01",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "MATCHED",
+    "discrepancies": [],
+    "final_status": "RECONCILED",
+    "route_includes": [
+      "write_audit_event",
+      "complete_workflow"
+    ],
+    "route_excludes": [
+      "route_for_review",
+      "human_review",
+      "investigate_discrepancy"
+    ],
+    "ledger_rows": 0
+  }
+}

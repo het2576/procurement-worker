@@ -1,0 +1,60 @@
+[project]
+name = "procurement-worker"
+version = "0.1.0"
+description = "Procurement Digital Worker: reliable invoice-to-PO reconciliation workflow (learning project)"
+readme = "README.md"
+authors = [
+    { name = "Het Limbachiya", email = "hetlimbachiya257@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+  "pydantic>=2.14,<3",
+  "pydantic-settings>=2.16,<3",
+  "langgraph>=1.3,<2",
+  "langgraph-checkpoint-sqlite>=3.2,<4",
+  "typer>=0.29",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=2.23", "openai>=3.74"]
+api = ["fastapi>=0.168", "uvicorn>=0.58"]
+
+[dependency-groups]
+dev = ["pytest>=9.2", "hypothesis>=6.177", "ruff>=0.17", "mypy>=2.5", "httpx>=0.29"]
+
+[project.scripts]
+procurement-worker = "procurement_worker.main:app"
+
+[build-system]
+requires = ["uv_build>=0.11.15,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = [
+  "live: calls a real LLM provider; skipped unless PW_RUN_LIVE_TESTS=1",
+  "slow: end-to-end scenarios",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# PRD-mandated texts (message templates, AI label, golden text) use these characters.
+allowed-confusables = ["×", "—", "–", "−"]
+
+[tool.ruff.lint.per-file-ignores]
+# §32.4 prompt text is copied verbatim; its lines cannot be wrapped.
+"src/procurement_worker/prompts.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+disallow_untyped_defs = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["anthropic.*", "openai.*"]
+ignore_missing_imports = true

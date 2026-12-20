@@ -1,0 +1,35 @@
+{
+  "case_id": "EV-24",
+  "title": "Same intake ID with a different payload is rejected",
+  "tags": [
+    "duplicate"
+  ],
+  "invoice": "data/invoices/invoice_1040.json",
+  "intake_id": "ev-24",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "start",
+      "invoice": "data/invoices/invoice_1024.json",
+      "expect_error": "IntakeConflictError"
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "MATCHED",
+    "discrepancies": [],
+    "final_status": "RECONCILED",
+    "workflows_created": 1,
+    "start_error": "IntakeConflictError",
+    "ledger_rows": 0
+  }
+}

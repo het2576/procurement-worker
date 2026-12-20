@@ -1,0 +1,54 @@
+{
+  "case_id": "EV-15",
+  "title": "Tax mismatch, approved",
+  "tags": [
+    "reconciliation",
+    "approval",
+    "execution"
+  ],
+  "invoice": "data/invoices/invoice_1034.json",
+  "intake_id": "ev-15",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "APPROVE",
+      "reason": "Checked with the requester and the warehouse; difference explained."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "TAX",
+        "scope": "HEADER",
+        "code": "TAX_MISMATCH",
+        "difference": "-410.00",
+        "severity": "MEDIUM"
+      }
+    ],
+    "final_status": "ACCEPTED",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review",
+      "execute_approved_action"
+    ],
+    "ledger_rows": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "po_id": "PO-501",
+  "supplier_id": "SUP-001",
+  "currency": "INR",
+  "status": "OPEN",
+  "version": 1,
+  "line_items": [
+    {
+      "line_id": "PO-L1",
+      "item_id": "ITEM-100",
+      "description": "Industrial components",
+      "quantity_ordered": "90",
+      "unit_price": "500.00"
+    }
+  ]
+}

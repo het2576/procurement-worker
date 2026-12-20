@@ -1,0 +1,33 @@
+{
+  "case_id": "EV-23",
+  "title": "Duplicate intake is ignored",
+  "tags": [
+    "duplicate"
+  ],
+  "invoice": "data/invoices/invoice_1040.json",
+  "intake_id": "ev-23",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "start",
+      "expect_created": false
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "MATCHED",
+    "discrepancies": [],
+    "final_status": "RECONCILED",
+    "workflows_created": 1,
+    "ledger_rows": 0
+  }
+}

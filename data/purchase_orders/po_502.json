@@ -1,0 +1,24 @@
+{
+  "po_id": "PO-502",
+  "supplier_id": "SUP-001",
+  "currency": "INR",
+  "status": "OPEN",
+  "version": 1,
+  "tax_rate": "0.18",
+  "line_items": [
+    {
+      "line_id": "PO-L1",
+      "item_id": "ITEM-200",
+      "description": "Hydraulic pumps",
+      "quantity_ordered": "10",
+      "unit_price": "1250.00"
+    },
+    {
+      "line_id": "PO-L2",
+      "item_id": "ITEM-201",
+      "description": "Pressure valves",
+      "quantity_ordered": "4",
+      "unit_price": "3000.00"
+    }
+  ]
+}

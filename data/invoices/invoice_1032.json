@@ -1,0 +1,20 @@
+{
+  "invoice_id": "INV-1032",
+  "supplier_id": "SUP-003",
+  "po_id": "PO-504",
+  "currency": "INR",
+  "invoice_date": "2026-12-18",
+  "line_items": [
+    {
+      "line_id": "INV-L1",
+      "item_id": "ITEM-500",
+      "description": "Control panels",
+      "quantity": "5",
+      "unit_price": "2000.00",
+      "line_total": "10000.00"
+    }
+  ],
+  "subtotal": "10000.00",
+  "tax_amount": "0.00",
+  "total_amount": "10000.00"
+}

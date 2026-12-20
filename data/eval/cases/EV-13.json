@@ -1,0 +1,51 @@
+{
+  "case_id": "EV-13",
+  "title": "PO closed, rejected",
+  "tags": [
+    "reconciliation",
+    "approval"
+  ],
+  "invoice": "data/invoices/invoice_1032.json",
+  "intake_id": "ev-13",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "REJECT",
+      "reason": "The difference is not explained; the supplier must correct the invoice."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "BLOCKED",
+    "discrepancies": [
+      {
+        "check_id": "PO_STATUS",
+        "scope": "HEADER",
+        "code": "PO_NOT_OPEN",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "REJECTED",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review"
+    ],
+    "ledger_rows": 0
+  }
+}

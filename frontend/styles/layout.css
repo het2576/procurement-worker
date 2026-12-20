@@ -1,0 +1,157 @@
+/* Layout: the rail (the in-tray), the desk, and the sheets laid on it. */
+
+.dev-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 2.25rem;
+  padding: var(--s-1) var(--s-5) var(--s-1) calc(2.75rem + var(--s-4));
+  background:
+    repeating-linear-gradient(-45deg, var(--ink) 0 6px, var(--canary) 6px 12px) left / 2.75rem 100%
+      no-repeat,
+    var(--canary);
+  color: var(--ink);
+  font-size: var(--step--1);
+  font-weight: 600;
+  font-stretch: 88%;
+  line-height: 1.35;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: calc(100vh - 2.25rem);
+}
+
+/* ---- Rail ------------------------------------------------------------------------------------- */
+
+.tray {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  height: 100vh;
+  overflow-y: auto;
+  padding: var(--s-6) var(--s-5) var(--s-7);
+  background: var(--carbon-950);
+  border-right: 1px solid var(--carbon-800);
+  scrollbar-color: var(--carbon-700) transparent;
+}
+
+.tray-fold-summary {
+  display: none;
+}
+
+/* ---- Desk ------------------------------------------------------------------------------------- */
+
+.main {
+  min-width: 0;
+  padding: var(--s-7) clamp(var(--s-5), 4.5vw, var(--s-8)) var(--s-8);
+  background:
+    radial-gradient(120% 70% at 100% 0%, rgb(91 99 173 / 0.16), transparent 60%),
+    var(--carbon-900);
+}
+
+.main:focus {
+  outline: none;
+}
+
+.view {
+  max-width: 78rem;
+}
+
+.view-title {
+  font-size: var(--display-m);
+  font-weight: 850;
+  font-stretch: 125%;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.view-lede {
+  max-width: 58ch;
+  margin-top: var(--s-4);
+  color: var(--on-carbon-muted);
+  font-size: var(--step-1);
+  line-height: 1.45;
+}
+
+/* Case: the record on the left; the AI's tracing-paper note in the margin. */
+.case-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--margin-col);
+  gap: var(--s-6);
+  align-items: start;
+  margin-top: var(--s-7);
+}
+
+.case-main {
+  display: grid;
+  gap: var(--s-6);
+  min-width: 0;
+}
+
+.case-margin {
+  position: sticky;
+  top: var(--s-6);
+}
+
+@media (max-width: 1240px) {
+  .case-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The margin note comes right after the ledger, before the decision. */
+  .case-main {
+    display: contents;
+  }
+
+  .sheet-ledger {
+    order: 1;
+  }
+
+  .case-margin {
+    position: static;
+    order: 2;
+  }
+
+  .sheet-action {
+    order: 3;
+  }
+
+  .sheet-record {
+    order: 4;
+  }
+}
+
+@media (max-width: 960px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tray {
+    position: static;
+    height: auto;
+    gap: var(--s-4);
+    padding: var(--s-5) var(--s-4);
+    border-right: 0;
+    border-bottom: 1px solid var(--carbon-800);
+  }
+
+  .tray-fold-summary {
+    display: list-item;
+    color: var(--on-carbon);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .tray-fold[open] .tray-fold-summary {
+    margin-bottom: var(--s-4);
+  }
+
+  .main {
+    padding: var(--s-6) var(--s-4) var(--s-7);
+  }
+}

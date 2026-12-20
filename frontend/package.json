@@ -1,0 +1,9 @@
+{
+  "name": "procurement-worker-dashboard",
+  "private": true,
+  "description": "Reviewer dashboard for the Procurement Digital Worker. Static files, no build step, no dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

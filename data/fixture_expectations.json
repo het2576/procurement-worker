@@ -1,0 +1,201 @@
+{
+  "invoice_1001.json": {
+    "po": "po_502.json",
+    "status": "MATCHED",
+    "discrepancies": []
+  },
+  "invoice_1024.json": {
+    "po": "po_501.json",
+    "status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_OVER",
+        "difference": "10",
+        "amount_impact": "5000.00"
+      }
+    ]
+  },
+  "invoice_1025.json": {
+    "po": "po_501.json",
+    "status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "UNIT_PRICE",
+        "scope": "INV-L1",
+        "code": "PRICE_HIGHER",
+        "difference": "20.00",
+        "amount_impact": "1800.00"
+      }
+    ]
+  },
+  "invoice_1026.json": {
+    "po": "po_501.json",
+    "status": "BLOCKED",
+    "discrepancies": [
+      {
+        "check_id": "SUPPLIER_ID",
+        "scope": "HEADER",
+        "code": "SUPPLIER_MISMATCH",
+        "difference": null
+      }
+    ]
+  },
+  "invoice_1027.json": {
+    "po": null,
+    "status": "PO_NOT_FOUND",
+    "discrepancies": [
+      {
+        "check_id": "PO_EXISTS",
+        "scope": "HEADER",
+        "code": "PO_NOT_FOUND",
+        "difference": null
+      }
+    ]
+  },
+  "invoice_1028.json": {
+    "po": "po_503.json",
+    "status": "BLOCKED",
+    "discrepancies": [
+      {
+        "check_id": "CURRENCY",
+        "scope": "HEADER",
+        "code": "CURRENCY_MISMATCH",
+        "difference": null
+      }
+    ]
+  },
+  "invoice_1029.json": {
+    "po": "po_501.json",
+    "status": "INCOMPLETE_DATA",
+    "discrepancies": [
+      {
+        "check_id": "REQUIRED_FIELDS",
+        "scope": "INV-L1",
+        "code": "MISSING_ITEM_ID",
+        "difference": null
+      }
+    ]
+  },
+  "invoice_1030.json": {
+    "po": "po_501.json",
+    "status": "INVALID_INPUT",
+    "discrepancies": []
+  },
+  "invoice_1031.json": {
+    "po": "po_501.json",
+    "status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "LINE_TOTAL",
+        "scope": "INV-L1",
+        "code": "LINE_TOTAL_MISMATCH",
+        "difference": "500.00"
+      }
+    ]
+  },
+  "invoice_1032.json": {
+    "po": "po_504.json",
+    "status": "BLOCKED",
+    "discrepancies": [
+      {
+        "check_id": "PO_STATUS",
+        "scope": "HEADER",
+        "code": "PO_NOT_OPEN",
+        "difference": null
+      }
+    ]
+  },
+  "invoice_1033.json": {
+    "po": "po_505.json",
+    "status": "BLOCKED",
+    "discrepancies": [
+      {
+        "check_id": "LINE_MATCH",
+        "scope": "INV-L1",
+        "code": "AMBIGUOUS_LINE",
+        "difference": null
+      }
+    ]
+  },
+  "invoice_1034.json": {
+    "po": "po_502.json",
+    "status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "TAX",
+        "scope": "HEADER",
+        "code": "TAX_MISMATCH",
+        "difference": "-410.00"
+      }
+    ]
+  },
+  "invoice_1035.json": {
+    "po": "po_501.json",
+    "status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_OVER",
+        "difference": "10",
+        "amount_impact": "5000.00"
+      }
+    ]
+  },
+  "invoice_1036.json": {
+    "po": "po_501.json",
+    "status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_UNDER",
+        "difference": "-10",
+        "amount_impact": "-5000.00"
+      }
+    ]
+  },
+  "invoice_1037.json": {
+    "po": "po_506.json",
+    "status": "BLOCKED",
+    "discrepancies": [
+      {
+        "check_id": "PO_VALID",
+        "scope": "HEADER",
+        "code": "PO_INVALID",
+        "difference": null
+      }
+    ]
+  },
+  "invoice_1038.json": {
+    "po": null,
+    "status": "INCOMPLETE_DATA",
+    "discrepancies": [
+      {
+        "check_id": "REQUIRED_FIELDS",
+        "scope": "HEADER",
+        "code": "MISSING_FIELD",
+        "difference": null
+      }
+    ]
+  },
+  "invoice_1039.json": {
+    "po": "po_501.json",
+    "status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "TAX",
+        "scope": "HEADER",
+        "code": "TAX_UNVERIFIABLE",
+        "difference": null
+      }
+    ]
+  },
+  "invoice_1040.json": {
+    "po": "po_501.json",
+    "status": "MATCHED",
+    "discrepancies": []
+  }
+}

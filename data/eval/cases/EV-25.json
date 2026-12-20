@@ -1,0 +1,50 @@
+{
+  "case_id": "EV-25",
+  "title": "Same invoice number under a new intake ID is blocked",
+  "tags": [
+    "duplicate",
+    "reconciliation"
+  ],
+  "invoice": "data/invoices/invoice_1040.json",
+  "intake_id": "ev-25",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "start",
+      "intake_id": "ev-25-second"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "BLOCKED",
+    "discrepancies": [
+      {
+        "check_id": "DUPLICATE_INVOICE",
+        "scope": "HEADER",
+        "code": "DUPLICATE_INVOICE",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "AWAITING_REVIEW",
+    "workflows_created": 2,
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review"
+    ],
+    "ledger_rows": 0
+  }
+}

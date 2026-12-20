@@ -1,0 +1,57 @@
+{
+  "case_id": "EV-08",
+  "title": "PO not found, rejected",
+  "tags": [
+    "reconciliation",
+    "routing",
+    "approval"
+  ],
+  "invoice": "data/invoices/invoice_1027.json",
+  "intake_id": "ev-08",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "REJECT",
+      "reason": "The difference is not explained; the supplier must correct the invoice."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "PO_NOT_FOUND",
+    "discrepancies": [
+      {
+        "check_id": "PO_EXISTS",
+        "scope": "HEADER",
+        "code": "PO_NOT_FOUND",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "REJECTED",
+    "route_includes": [
+      "route_for_review",
+      "human_review"
+    ],
+    "route_excludes": [
+      "validate_purchase_order",
+      "reconcile_records",
+      "investigate_discrepancy",
+      "execute_approved_action"
+    ],
+    "ledger_rows": 0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "case_id": "EV-29",
+  "title": "PO amended after review voids the approval",
+  "tags": [
+    "execution",
+    "approval",
+    "reconciliation"
+  ],
+  "invoice": "data/invoices/invoice_1024.json",
+  "intake_id": "ev-29",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "edit_po",
+      "file": "po_501.json",
+      "set": {
+        "version": 2,
+        "line_items.0.quantity_ordered": "100"
+      }
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "APPROVE",
+      "reason": "Checked with the requester and the warehouse; difference explained."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_OVER",
+        "difference": "10",
+        "amount_impact": "5000.00",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "RECONCILED",
+    "final_reconciliation_status": "MATCHED",
+    "approval_status": "VOIDED",
+    "ledger_rows": 0,
+    "ap_calls": 0,
+    "events_include": [
+      "approval_voided"
+    ]
+  }
+}

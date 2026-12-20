@@ -1,0 +1,55 @@
+{
+  "case_id": "EV-17",
+  "title": "Invalid PO record, rejected",
+  "tags": [
+    "reconciliation",
+    "routing",
+    "approval"
+  ],
+  "invoice": "data/invoices/invoice_1037.json",
+  "intake_id": "ev-17",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "REJECT",
+      "reason": "The difference is not explained; the supplier must correct the invoice."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "BLOCKED",
+    "discrepancies": [
+      {
+        "check_id": "PO_VALID",
+        "scope": "HEADER",
+        "code": "PO_INVALID",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "REJECTED",
+    "route_includes": [
+      "route_for_review",
+      "human_review"
+    ],
+    "route_excludes": [
+      "reconcile_records",
+      "investigate_discrepancy"
+    ],
+    "ledger_rows": 0
+  }
+}

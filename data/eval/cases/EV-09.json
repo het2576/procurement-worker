@@ -1,0 +1,59 @@
+{
+  "case_id": "EV-09",
+  "title": "Missing item ID; supervisor corrects it",
+  "tags": [
+    "reconciliation",
+    "correction",
+    "approval"
+  ],
+  "invoice": "data/invoices/invoice_1029.json",
+  "intake_id": "ev-09",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.supervisor",
+      "decision": "CORRECT_DATA",
+      "reason": "Item ID confirmed from the delivery note.",
+      "corrections": [
+        {
+          "field": "line_items[INV-L1].item_id",
+          "new_value": "ITEM-100"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "INCOMPLETE_DATA",
+    "discrepancies": [
+      {
+        "check_id": "REQUIRED_FIELDS",
+        "scope": "INV-L1",
+        "code": "MISSING_ITEM_ID",
+        "severity": "MEDIUM"
+      }
+    ],
+    "final_status": "RECONCILED",
+    "route_includes": [
+      "route_for_review",
+      "human_review"
+    ],
+    "final_reconciliation_status": "MATCHED",
+    "invoice_version": 2,
+    "ledger_rows": 0
+  }
+}

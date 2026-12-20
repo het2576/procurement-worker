@@ -1,0 +1,37 @@
+# Python and tooling caches
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+
+# Secrets: only the example file is shared
+.env
+.env.*
+!.env.example
+
+# Runtime data (databases, demo output, eval reports)
+var/*
+reports/*
+!.gitkeep
+*.sqlite3
+*.sqlite3-*
+
+# Demo video and its build files
+brag-output/
+*.mp4
+.hyperframes/
+
+# Notes for AI coding agents
+CLAUDE.md
+AGENTS.md
+.claude/
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Product spec: kept locally, not published (tests use tests/fixtures/prd_section_32.md)
+prd.md

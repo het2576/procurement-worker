@@ -1,0 +1,112 @@
+/*
+  Design tokens: "carbon desk".
+
+  Accounts-payable paperwork came in carbon-copy sets: the invoice copy on canary paper, the PO
+  copy on rose, typed through carbon paper and finished with a rubber stamp. The page is the
+  carbon itself, a deep blue-violet desk. The records are paper sheets laid on it, and the AI's
+  note is tracing paper: visibly not part of the official record.
+
+  Type has a job, too. Archivo, a grotesque with a width axis, is the system's voice: set wide
+  and heavy for identifiers like a freight label, condensed for dense data. Newsreader, a serif
+  with optical sizes, is kept for words written by someone: a reviewer's reason in roman, the
+  AI's note in italic.
+*/
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-italic-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Carbon: the desk */
+  --carbon-950: #0e1130;
+  --carbon-900: #191d44;
+  --carbon-850: #1f2350;
+  --carbon-800: #262b5c;
+  --carbon-700: #353b78;
+  --carbon-500: #5b63ad;
+  --on-carbon: #f3f1ea;
+  --on-carbon-muted: #a9adcf;
+  --on-carbon-faint: #7c81ad;
+
+  /* Paper: the sheets */
+  --sheet: #fbfaf7;
+  --sheet-shade: #f2f1ec;
+  --rule: #e2e0d8;
+  --rule-strong: #c8c6bc;
+  --ink: #15172f;
+  --ink-muted: #5f6178;
+
+  /* The copies */
+  --canary: #f6cf45;
+  --canary-tint: #fff4c4;
+  --canary-ink: #5f4b00;
+  --rose: #f2a0b7;
+  --rose-tint: #fde4ec;
+  --rose-ink: #842042;
+
+  /* Inks */
+  --carbon-ink: #2c3392; /* the system's ink on paper; primary actions on paper */
+  --carbon-ink-soft: #e6e7f6;
+  --stamp: #c8232e; /* blocks, failures, rejection, on paper */
+  --stamp-bright: #ff5a5f; /* the same signal on the carbon desk */
+  --stamp-tint: #fbe4e4;
+  --ledger: #17805c; /* agreement and acceptance, on paper */
+  --ledger-bright: #43c99a; /* the same on the desk */
+  --ledger-tint: #ddf2e9;
+
+  /* Type */
+  --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+
+  /* Scale: ratio 1.25 from a 16px body, with two display steps above it */
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.5625rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --display-m: clamp(2.6rem, 4.6vw, 4.4rem);
+  --display-l: clamp(3rem, 6.4vw, 6.25rem);
+
+  /* Space, 4px base */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+
+  --rail: 18.5rem;
+  --margin-col: 19rem;
+  --measure: 68ch;
+
+  /* Sheets are cut square and lie flat; the shadow is the paper's own thickness. */
+  --sheet-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 22px 40px -28px rgb(0 0 0 / 0.75),
+    0 2px 0 rgb(0 0 0 / 0.18);
+  --radius-control: 4px;
+
+  --focus-color: var(--canary);
+}

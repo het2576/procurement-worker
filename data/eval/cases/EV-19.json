@@ -1,0 +1,58 @@
+{
+  "case_id": "EV-19",
+  "title": "LLM timeout; deterministic flow unchanged",
+  "tags": [
+    "llm",
+    "fault",
+    "approval",
+    "execution"
+  ],
+  "invoice": "data/invoices/invoice_1024.json",
+  "intake_id": "ev-19",
+  "setup": {
+    "llm": "timeout",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "APPROVE",
+      "reason": "Checked with the requester and the warehouse; difference explained."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_OVER",
+        "difference": "10",
+        "amount_impact": "5000.00",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "ACCEPTED",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review",
+      "execute_approved_action"
+    ],
+    "ledger_rows": 1,
+    "investigation_status": "TIMEOUT",
+    "investigation_attempts": 1
+  }
+}

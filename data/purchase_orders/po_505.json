@@ -1,0 +1,23 @@
+{
+  "po_id": "PO-505",
+  "supplier_id": "SUP-001",
+  "currency": "INR",
+  "status": "OPEN",
+  "version": 1,
+  "line_items": [
+    {
+      "line_id": "PO-L1",
+      "item_id": "ITEM-400",
+      "description": "Fasteners",
+      "quantity_ordered": "10",
+      "unit_price": "100.00"
+    },
+    {
+      "line_id": "PO-L2",
+      "item_id": "ITEM-400",
+      "description": "Fasteners",
+      "quantity_ordered": "5",
+      "unit_price": "100.00"
+    }
+  ]
+}

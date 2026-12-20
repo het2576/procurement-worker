@@ -1,0 +1,51 @@
+{
+  "case_id": "EV-07",
+  "title": "Currency mismatch, rejected",
+  "tags": [
+    "reconciliation",
+    "approval"
+  ],
+  "invoice": "data/invoices/invoice_1028.json",
+  "intake_id": "ev-07",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "REJECT",
+      "reason": "The difference is not explained; the supplier must correct the invoice."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "BLOCKED",
+    "discrepancies": [
+      {
+        "check_id": "CURRENCY",
+        "scope": "HEADER",
+        "code": "CURRENCY_MISMATCH",
+        "severity": "CRITICAL"
+      }
+    ],
+    "final_status": "REJECTED",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review"
+    ],
+    "ledger_rows": 0
+  }
+}

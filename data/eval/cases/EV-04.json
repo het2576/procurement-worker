@@ -1,0 +1,56 @@
+{
+  "case_id": "EV-04",
+  "title": "Quantity under-billed, rejected",
+  "tags": [
+    "reconciliation",
+    "approval"
+  ],
+  "invoice": "data/invoices/invoice_1036.json",
+  "intake_id": "ev-04",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "REJECT",
+      "reason": "The difference is not explained; the supplier must correct the invoice."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_UNDER",
+        "difference": "-10",
+        "amount_impact": "-5000.00",
+        "severity": "MEDIUM"
+      }
+    ],
+    "final_status": "REJECTED",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review"
+    ],
+    "route_excludes": [
+      "execute_approved_action"
+    ],
+    "ledger_rows": 0
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "po_id": "PO-503",
+  "supplier_id": "SUP-002",
+  "currency": "USD",
+  "status": "OPEN",
+  "version": 1,
+  "line_items": [
+    {
+      "line_id": "PO-L1",
+      "item_id": "ITEM-300",
+      "description": "Sensor modules",
+      "quantity_ordered": "50",
+      "unit_price": "12.50"
+    }
+  ]
+}

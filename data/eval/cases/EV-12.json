@@ -1,0 +1,52 @@
+{
+  "case_id": "EV-12",
+  "title": "Line arithmetic error, rejected",
+  "tags": [
+    "reconciliation",
+    "approval"
+  ],
+  "invoice": "data/invoices/invoice_1031.json",
+  "intake_id": "ev-12",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "REJECT",
+      "reason": "The difference is not explained; the supplier must correct the invoice."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "LINE_TOTAL",
+        "scope": "INV-L1",
+        "code": "LINE_TOTAL_MISMATCH",
+        "difference": "500.00",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "REJECTED",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review"
+    ],
+    "ledger_rows": 0
+  }
+}

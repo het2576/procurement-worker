@@ -1,0 +1,32 @@
+{
+  "case_id": "EV-30",
+  "title": "Transient PO repository failures are retried",
+  "tags": [
+    "fault",
+    "recovery"
+  ],
+  "invoice": "data/invoices/invoice_1040.json",
+  "intake_id": "ev-30",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 2
+  },
+  "steps": [
+    {
+      "op": "start"
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "MATCHED",
+    "discrepancies": [],
+    "final_status": "RECONCILED",
+    "node_failures": {
+      "fetch_purchase_order": 2
+    },
+    "ledger_rows": 0
+  }
+}

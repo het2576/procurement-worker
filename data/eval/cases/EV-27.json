@@ -1,0 +1,63 @@
+{
+  "case_id": "EV-27",
+  "title": "AP timeout after commit; operator reconciles",
+  "tags": [
+    "fault",
+    "execution",
+    "recovery",
+    "duplicate"
+  ],
+  "invoice": "data/invoices/invoice_1024.json",
+  "intake_id": "ev-27",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "TIMEOUT_AFTER_COMMIT",
+      "first_n_calls": 1
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "APPROVE",
+      "reason": "Checked with the requester and the warehouse; difference explained."
+    },
+    {
+      "op": "expect_status",
+      "status": "ACTION_UNKNOWN"
+    },
+    {
+      "op": "reconcile_actions",
+      "operator": "dev.operator"
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_OVER",
+        "difference": "10",
+        "amount_impact": "5000.00",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "ACCEPTED",
+    "route_includes": [
+      "execute_approved_action",
+      "await_action_reconciliation"
+    ],
+    "ledger_rows": 1,
+    "ap_calls": 1
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "case_id": "EV-06",
+  "title": "Supplier mismatch: approval refused, then rejected",
+  "tags": [
+    "reconciliation",
+    "approval",
+    "routing"
+  ],
+  "invoice": "data/invoices/invoice_1026.json",
+  "intake_id": "ev-06",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "APPROVE",
+      "reason": "Checked with the requester and the warehouse; difference explained.",
+      "expect_refused": "NOT_ALLOWED"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "REJECT",
+      "reason": "The difference is not explained; the supplier must correct the invoice."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "BLOCKED",
+    "discrepancies": [
+      {
+        "check_id": "SUPPLIER_ID",
+        "scope": "HEADER",
+        "code": "SUPPLIER_MISMATCH",
+        "severity": "CRITICAL"
+      }
+    ],
+    "final_status": "REJECTED",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review"
+    ],
+    "route_excludes": [
+      "execute_approved_action"
+    ],
+    "ledger_rows": 0,
+    "refused_decisions": 1
+  }
+}

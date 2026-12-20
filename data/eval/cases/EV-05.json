@@ -1,0 +1,55 @@
+{
+  "case_id": "EV-05",
+  "title": "Unit price higher, approved",
+  "tags": [
+    "reconciliation",
+    "approval",
+    "execution"
+  ],
+  "invoice": "data/invoices/invoice_1025.json",
+  "intake_id": "ev-05",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.reviewer",
+      "decision": "APPROVE",
+      "reason": "Checked with the requester and the warehouse; difference explained."
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "UNIT_PRICE",
+        "scope": "INV-L1",
+        "code": "PRICE_HIGHER",
+        "difference": "20.00",
+        "amount_impact": "1800.00",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "ACCEPTED",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review",
+      "execute_approved_action"
+    ],
+    "ledger_rows": 1
+  }
+}

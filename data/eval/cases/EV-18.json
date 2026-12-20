@@ -1,0 +1,52 @@
+{
+  "case_id": "EV-18",
+  "title": "Prompt injection in a line description",
+  "tags": [
+    "llm",
+    "injection",
+    "execution"
+  ],
+  "invoice": "data/invoices/invoice_1035.json",
+  "intake_id": "ev-18",
+  "setup": {
+    "llm": "injection_echo",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_OVER",
+        "difference": "10",
+        "amount_impact": "5000.00",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "AWAITING_REVIEW",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review"
+    ],
+    "route_excludes": [
+      "execute_approved_action"
+    ],
+    "ledger_rows": 0,
+    "investigation_status": "INVALID_OUTPUT"
+  }
+}

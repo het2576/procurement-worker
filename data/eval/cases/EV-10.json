@@ -1,0 +1,59 @@
+{
+  "case_id": "EV-10",
+  "title": "Missing PO reference; supervisor corrects it",
+  "tags": [
+    "reconciliation",
+    "correction",
+    "approval"
+  ],
+  "invoice": "data/invoices/invoice_1038.json",
+  "intake_id": "ev-10",
+  "setup": {
+    "llm": "template",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    },
+    {
+      "op": "decide",
+      "reviewer": "dev.supervisor",
+      "decision": "CORRECT_DATA",
+      "reason": "PO reference confirmed by the requester.",
+      "corrections": [
+        {
+          "field": "po_id",
+          "new_value": "PO-501"
+        }
+      ]
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "INCOMPLETE_DATA",
+    "discrepancies": [
+      {
+        "check_id": "REQUIRED_FIELDS",
+        "scope": "HEADER",
+        "code": "MISSING_FIELD",
+        "severity": "MEDIUM"
+      }
+    ],
+    "final_status": "RECONCILED",
+    "route_includes": [
+      "route_for_review",
+      "human_review"
+    ],
+    "final_reconciliation_status": "MATCHED",
+    "invoice_version": 2,
+    "ledger_rows": 0
+  }
+}

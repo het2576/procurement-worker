@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#191d44" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Procurement Digital Worker</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/newsreader-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the main content</a>
+    <p class="dev-strip" role="note">
+      Development identities: anyone using this page can act as any listed person. This is not a
+      login, and the data is synthetic.
+    </p>
+    <div class="shell">
+      <aside class="tray" aria-label="Cases">
+        <a class="wordmark" href="#/">
+          <span class="wordmark-name">Procurement</span>
+          <span class="wordmark-sub">Digital Worker</span>
+          <span class="wordmark-desk">Reviewer desk</span>
+        </a>
+        <nav class="rail-nav" aria-label="Desk">
+          <a class="button button-primary tray-new" href="#/new" data-route="new">Check a new invoice</a>
+          <a class="rail-link" href="#/" data-route="home">Overview</a>
+          <a class="rail-link" href="#/guide" data-route="guide">How it works</a>
+        </nav>
+        <div class="identity" id="identity"></div>
+        <details class="tray-fold" id="tray-fold" open>
+          <summary class="tray-fold-summary">All cases</summary>
+          <nav class="tray-groups" id="tray" aria-label="Case queue"></nav>
+        </details>
+      </aside>
+      <main class="main" id="main" tabindex="-1"></main>
+    </div>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+  </body>
+</html>

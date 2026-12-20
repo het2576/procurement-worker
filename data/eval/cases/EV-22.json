@@ -1,0 +1,50 @@
+{
+  "case_id": "EV-22",
+  "title": "LLM outage (transient errors, retries exhausted)",
+  "tags": [
+    "llm",
+    "fault"
+  ],
+  "invoice": "data/invoices/invoice_1024.json",
+  "intake_id": "ev-22",
+  "setup": {
+    "llm": "transient",
+    "ap_fault": {
+      "mode": "NONE",
+      "first_n_calls": 0
+    },
+    "po_repo_failures": 0,
+    "llm_max_retries": 2
+  },
+  "steps": [
+    {
+      "op": "start"
+    },
+    {
+      "op": "expect_status",
+      "status": "AWAITING_REVIEW"
+    }
+  ],
+  "expected": {
+    "reconciliation_status": "DISCREPANCY",
+    "discrepancies": [
+      {
+        "check_id": "QUANTITY",
+        "scope": "INV-L1",
+        "code": "QUANTITY_OVER",
+        "difference": "10",
+        "amount_impact": "5000.00",
+        "severity": "HIGH"
+      }
+    ],
+    "final_status": "AWAITING_REVIEW",
+    "route_includes": [
+      "investigate_discrepancy",
+      "route_for_review",
+      "human_review"
+    ],
+    "investigation_status": "UNAVAILABLE",
+    "investigation_attempts": 3,
+    "ledger_rows": 0
+  }
+}
