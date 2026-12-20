@@ -22,7 +22,7 @@ No API key and no internet connection are needed after install: by default, the 
 built-in offline stand-in.
 
 ```bash
-git clone <your-repo-url> procurement-worker
+git clone https://github.com/het2576/procurement-worker.git
 cd procurement-worker
 uv sync --all-extras --all-groups         # installs the exact locked versions
 uv run procurement-worker serve           # starts the app on your machine only
